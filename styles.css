@@ -180,9 +180,14 @@ img {
 }
 
 .hero-image-wrap {
+  z-index: -1;
   width: 50%;
   height: 36rem;
-  position: relative;
+  position: absolute;
+  top: auto;
+  bottom: 60px;
+  left: 0;
+  right: auto;
 }
 
 .hero-image {
@@ -298,20 +303,20 @@ img {
 
 .about-top-rain {
   z-index: -2;
-  background-image: url("https://cdn.prod.website-files.com/6509c2f0fd7bed2165ef7174/6597e1074e1e0284aa4322d8_storm%20tiles%20v3%20(1).png");
+  background-image: url("images/storm-tiles.png");
   background-position: 50%;
-  background-repeat: repeat;
+  background-repeat: repeat-y;
   background-size: cover;
   width: 215%;
-  height: 100%;
+  height: 100vh;
   position: absolute;
-  top: 0;
+  top: -75.2vh;
   right: 0;
-  opacity: 0.3;
+  will-change: transform;
 }
 
 .about-top-house-wrap {
-  background-image: url("https://cdn.prod.website-files.com/6509c2f0fd7bed2165ef7174/659668b93782f0fed6f8bba2_Roofline%20Desktop.svg");
+  background-image: url("images/roofline-desktop.svg");
   background-position: 50% 101%;
   background-repeat: repeat-x;
   background-size: auto;
@@ -563,36 +568,15 @@ img {
   text-decoration: underline;
 }
 
-/* ===========================
-   Rain Animation
-   =========================== */
-@keyframes rain-fall {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 0 1000px;
-  }
-}
-
+/* Rain parallax is handled via scroll-based transform in script.js */
 .rain-parallax {
-  background-image: url("https://cdn.prod.website-files.com/6509c2f0fd7bed2165ef7174/6597e1074e1e0284aa4322d8_storm%20tiles%20v3%20(1).png");
-  background-repeat: repeat;
-  background-size: 600px auto;
-  width: 200%;
-  height: 100vh;
-  position: fixed;
-  top: 0;
-  right: 0;
-  z-index: -1;
-  pointer-events: none;
-  animation: rain-fall 8s linear infinite;
+  display: none;
 }
 
 /* ===========================
    Responsive - Tablet (max 991px)
    =========================== */
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 1280px) {
   h1 {
     font-size: 2.5rem;
   }
